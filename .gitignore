@@ -1,0 +1,9 @@
+# Fichiers Python générés
+__pycache__/
+*.pyc
+# Données personnelles de l'utilisateur
+notes.json
+# Fichiers système / IDE
+.DS_Store
+.vscode/
+.idea/
