@@ -3,58 +3,70 @@
 ## Contexte du projet
 Ce projet a été réalisé dans le cadre d'un TP à l'EPF. Il sert à mettre en pratique
 la gestion de versions avec **Git** et **GitHub** : le développement a été découpé en
-plusieurs étapes, chacune enregistrée par un commit.
+plusieurs étapes, chacune enregistrée par un commit, et la version rendue est figée par
+la release **v1.0**.
 
 Le programme permet à un étudiant de saisir ses notes avec leurs coefficients et de
-calculer automatiquement sa moyenne générale.
+calculer automatiquement sa moyenne générale, sa mention et un bilan de ses résultats.
 
 ## Objectifs
-- Écrire un programme Python simple, organisé en deux fichiers (fonctions / programme principal).
+- Écrire des algorithmes clairs avec AlgoBox (variables, boucles, conditions, listes).
 - Calculer une moyenne pondérée et en déduire une mention.
-- Conserver les notes entre deux utilisations grâce à une sauvegarde dans un fichier.
+- Vérifier les saisies de l'utilisateur (note entre 0 et 20, coefficient positif).
 - Suivre l'évolution du projet avec Git (commits réguliers et explicites).
 
 ## Fonctionnalités réalisées
-- ✅ Ajout d'une note (matière, note sur 20, coefficient)
-- ✅ Affichage de toutes les notes sous forme de tableau
-- ✅ Calcul de la moyenne pondérée et de la mention (Très bien, Bien, Assez bien, Validé, Non validé)
-- ✅ Affichage de la meilleure et de la moins bonne note
-- ✅ Suppression d'une note
-- ✅ Sauvegarde automatique dans `notes.json` et rechargement au démarrage
-- ✅ Vérification des saisies (nombre attendu, note entre 0 et 20, virgule acceptée)
+**Version AlgoBox (`src/`)**
+- ✅ `moyenne_ponderee.algo` : saisie de n matières, calcul de la moyenne pondérée, mention
+- ✅ `bilan_notes.algo` : notes et coefficients stockés dans des listes, récapitulatif,
+  moyenne, mention, meilleure et moins bonne note, nombre de notes sous 10
+- ✅ Contrôle des saisies (boucles `TANT_QUE` tant que la valeur est invalide)
+
+**Version Python (prolongement)**
+- ✅ `main.py` / `fonctions.py` : menu complet (ajout, affichage, bilan, suppression)
+  avec sauvegarde automatique dans `notes.json`
 
 ## Technologies utilisées
-- **Python 3** (bibliothèque standard uniquement : `json`, `os`)
+- **AlgoBox** (version 1.1 ou plus récente)
+- **Python 3** pour la version avec menu (bibliothèque standard uniquement)
 - **Git** et **GitHub** pour la gestion de versions
-- Éditeur au choix : VS Code, PyCharm…
 
 ## Structure du projet
 ```
 GestionNotes/
 ├── README.md
 ├── .gitignore
-├── main.py        # Menu et interaction avec l'utilisateur
-└── fonctions.py   # Calculs (moyenne, mention) et sauvegarde JSON
+├── src/
+│   ├── moyenne_ponderee.algo   # Moyenne pondérée + mention
+│   └── bilan_notes.algo        # Bilan complet avec listes
+├── main.py                     # Version Python : menu
+└── fonctions.py                # Version Python : calculs et sauvegarde
 ```
 
-## Lancer le projet
+## Ouvrir et exécuter les algorithmes (AlgoBox)
+1. Installer AlgoBox : https://www.xm1math.net/algobox/
+2. Télécharger le projet (bouton **Code → Download ZIP**, ou `git clone`).
+3. Dans AlgoBox : **Fichier → Ouvrir**, puis choisir un fichier du dossier `src/`.
+   Si le fichier n'apparaît pas, choisir « Tous les fichiers » dans la fenêtre d'ouverture
+   (AlgoBox enregistre par défaut en `.alg`, le format interne est le même).
+4. Cliquer sur **Tester l'algorithme**, puis **Lancer l'algorithme** et répondre aux questions.
+
+Exemple d'exécution de `bilan_notes.algo` (3 matières) :
+```
+Matière 1 : 15/20 (coef 3)
+Matière 2 : 12.5/20 (coef 2)
+Matière 3 : 9/20 (coef 1)
+Moyenne générale : 13.17 / 20
+Mention : Assez bien
+Meilleure note : matière 1 avec 15
+Moins bonne note : matière 3 avec 9
+Nombre de notes sous 10 : 1
+```
+
+## Exécuter la version Python
 ```bash
 python3 main.py
 ```
 
-Exemple :
-```
-=== GESTIONNAIRE DE NOTES ===
-1. Ajouter une note
-2. Afficher les notes
-3. Moyenne et bilan
-4. Supprimer une note
-5. Quitter
-Votre choix : 3
-  Moyenne générale : 13.17/20 -> Assez bien
-  Meilleure note : Maths (15)
-  Moins bonne note : Anglais (9)
-```
-
-## Historique des commits
-L'historique est consultable dans l'onglet **Commits** du dépôt GitHub ou avec `git log --oneline`.
+## Version rendue
+Release figée : **v1.0** (onglet *Releases* du dépôt).
