@@ -1,4 +1,9 @@
-"""Fonctions de calcul pour le gestionnaire de notes."""
+"""Fonctions de calcul et de sauvegarde pour le gestionnaire de notes."""
+
+import json
+import os
+
+FICHIER_SAUVEGARDE = "notes.json"
 
 
 def moyenne_ponderee(notes):
@@ -22,3 +27,25 @@ def mention(moyenne):
     if moyenne >= 10:
         return "Validé"
     return "Non validé"
+
+
+def meilleure_et_pire(notes):
+    """Retourne la meilleure et la pire note sous forme de tuples."""
+    if not notes:
+        return None, None
+    tri = sorted(notes, key=lambda n: n[1])
+    return tri[-1], tri[0]
+
+
+def sauvegarder(notes, fichier=FICHIER_SAUVEGARDE):
+    """Enregistre les notes dans un fichier JSON."""
+    with open(fichier, "w", encoding="utf-8") as f:
+        json.dump(notes, f, ensure_ascii=False, indent=2)
+
+
+def charger(fichier=FICHIER_SAUVEGARDE):
+    """Charge les notes depuis le fichier JSON (liste vide s'il n'existe pas)."""
+    if not os.path.exists(fichier):
+        return []
+    with open(fichier, encoding="utf-8") as f:
+        return [tuple(n) for n in json.load(f)]
